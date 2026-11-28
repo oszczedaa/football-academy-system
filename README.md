@@ -63,3 +63,17 @@ W ramach wdrożenia praktyk Cloud Operations oraz FinOps w projekcie **Football 
 * **Health Check API (`/health`):** W warstwie backendu (`backend/server.js`) udostępniono dedykowany endpoint diagnostyczny `GET /health`, który zwraca kod HTTP `200 OK` oraz status działania usługi (`"status": "UP"`, czas pracy `uptime` oraz status połączenia z bazą danych).
 * **Centralne logowanie (Amazon CloudWatch Logs):** Utworzono grupę logów `/football-academy/backend-health` (strumień `health-check-stream`) w regionie `eu-central-1` (Frankfurt) rejestrującą zdarzenia diagnostyczne i odpowiedzi endpointu `/health`.
 * **Dashboard operacyjny (Amazon CloudWatch Dashboards):** Skonfigurowano dashboard `football-academy-monitoring` wizualizujący metryki wydajnościowe i zużycie zasobów (m.in. `ConsumedReadCapacityUnits` oraz `ConsumedWriteCapacityUnits`).
+
+## Testy Integracyjne i Automatyczne Testy E2E (Blok 11)
+
+Jakość wdrożeń w chmurze AWS jest weryfikowana automatycznie na dwóch poziomach:
+- **Testy integracyjne API (Supertest / Jest):** Sprawdzają poprawność kontraktów REST API (`/api/players`), kody odpowiedzi HTTP (`200 OK`, `201 Created`), nagłówki `application/json` oraz komunikację z bazą danych.
+- **Testy End-to-End UI (Playwright):** Symulują działania użytkownika w przeglądarce (otwarcie aplikacji, wypełnienie formularza dodawania zawodnika, weryfikacja aktualizacji tabeli).
+
+### Uruchamianie testów lokalnie
+
+1. **Testy integracyjne API:**
+   ```bash
+   cd backend
+   npm install
+   npm test
