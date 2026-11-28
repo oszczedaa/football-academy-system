@@ -11,6 +11,32 @@ let players = [
     { id: 2, name: 'Adam Nowak', position: 'Pomocnik' }
 ];
 
+app.get('/health', async (req, res) => {
+    try {
+        if (typeof db !== 'undefined' && db && typeof db.query === 'function') {
+            await db.query('SELECT 1');
+            return res.status(200).json({
+                status: 'UP',
+                database: 'CONNECTED',
+                uptime: Math.floor(process.uptime())
+            });
+        }
+
+        return res.status(200).json({
+            status: 'UP',
+            service: 'football-academy-api',
+            playersCount: players.length,
+            uptime: Math.floor(process.uptime())
+        });
+    } catch (err) {
+        return res.status(500).json({
+            status: 'DOWN',
+            database: 'DISCONNECTED',
+            error: err.message
+        });
+    }
+});
+
 app.get('/api/players', (req, res) => {
     res.status(200).json(players);
 });
