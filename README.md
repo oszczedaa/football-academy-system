@@ -47,4 +47,10 @@ cd frontend
 npm install
 npm run dev
 ```
+## Bezpieczeństwo i Hardening Chmury (Blok 09)
 
+| Warstwa | Usługa / Grupa Bezpieczeństwa | Protokół / Port | Źródło (Inbound) | Cel / Opis |
+| :--- | :--- | :--- | :--- | :--- |
+| **Web (Public)** | AWS CloudFront + S3 | TCP 80 / 443 | `0.0.0.0/0` (Internet) | Publiczny dostęp szyfrowany SSL/TLS z wymuszonym przekierowaniem `HTTP -> HTTPS` |
+| **App (Private)** | `app-sg` (`sg-011670bca1032a92b`) | TCP 3000 | `10.0.1.0/24` (Public Subnet) | Ruch API wyłącznie z warstwy Web; porty zarządcze (SSH 22 / RDP 3389) zablokowane |
+| **Data (Private)** | `db-sg` | TCP 3306 | `app-sg` (`sg-011670bca1032a92b`) | Całkowita izolacja bazy danych od internetu (`0.0.0.0/0` zablokowane) |
