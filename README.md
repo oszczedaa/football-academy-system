@@ -54,3 +54,12 @@ npm run dev
 | **Web (Public)** | AWS CloudFront + S3 | TCP 80 / 443 | `0.0.0.0/0` (Internet) | Publiczny dostęp szyfrowany SSL/TLS z wymuszonym przekierowaniem `HTTP -> HTTPS` |
 | **App (Private)** | `app-sg` (`sg-011670bca1032a92b`) | TCP 3000 | `10.0.1.0/24` (Public Subnet) | Ruch API wyłącznie z warstwy Web; porty zarządcze (SSH 22 / RDP 3389) zablokowane |
 | **Data (Private)** | `db-sg` | TCP 3306 | `app-sg` (`sg-011670bca1032a92b`) | Całkowita izolacja bazy danych od internetu (`0.0.0.0/0` zablokowane) |
+
+## Monitoring, Obserwowalność i FinOps (Blok 10)
+
+W ramach wdrożenia praktyk Cloud Operations oraz FinOps w projekcie **Football Academy System** skonfigurowano następujące mechanizmy nadzoru nad środowiskiem chmurowym AWS:
+
+* **Kontrola kosztów (AWS Budgets / FinOps):** Utworzono alert budżetowy monitorujący prognozowane i rzeczywiste zużycie zasobów na koncie AWS w celu zapobiegania niekontrolowanym kosztom infrastruktury.
+* **Health Check API (`/health`):** W warstwie backendu (`backend/server.js`) udostępniono dedykowany endpoint diagnostyczny `GET /health`, który zwraca kod HTTP `200 OK` oraz status działania usługi (`"status": "UP"`, czas pracy `uptime` oraz status połączenia z bazą danych).
+* **Centralne logowanie (Amazon CloudWatch Logs):** Utworzono grupę logów `/football-academy/backend-health` (strumień `health-check-stream`) w regionie `eu-central-1` (Frankfurt) rejestrującą zdarzenia diagnostyczne i odpowiedzi endpointu `/health`.
+* **Dashboard operacyjny (Amazon CloudWatch Dashboards):** Skonfigurowano dashboard `football-academy-monitoring` wizualizujący metryki wydajnościowe i zużycie zasobów (m.in. `ConsumedReadCapacityUnits` oraz `ConsumedWriteCapacityUnits`).
