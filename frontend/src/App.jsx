@@ -57,7 +57,7 @@ export default function App() {
 
   return (
     <div style={{ padding: '20px' }}>
-      <h1>Szkółka Piłkarska - Kadra (Cloud v1.0)</h1>
+      <h1>Szkółka Piłkarska - Kadra (Cloud v1.0.1)</h1>
       
       {isLoading && <p>Ładowanie danych...</p>}
       {message && <p style={{ fontWeight: 'bold' }}>{message}</p>}
