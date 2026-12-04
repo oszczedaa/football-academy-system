@@ -1,4 +1,4 @@
-# Football Academy Management System
+# Football Academy System
 
 ![CI/CD Pipeline](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=github-actions&logoColor=white)
 ![Cloud](https://img.shields.io/badge/Cloud-AWS-FF9900?logo=amazon-aws&logoColor=white)
@@ -89,7 +89,7 @@ Wszystkie żądania `POST` oraz `PUT` wymagają nagłówka `Content-Type: applic
 
 ## Monitoring, Obserwowalność i FinOps (Blok 10)
 
-W ramach wdrożenia praktyk Cloud Operations oraz FinOps w projekcie **Football Academy Management System** skonfigurowano następujące mechanizmy nadzoru nad środowiskiem chmurowym AWS:
+W ramach wdrożenia praktyk Cloud Operations oraz FinOps w projekcie **Football Academy System** skonfigurowano następujące mechanizmy nadzoru nad środowiskiem chmurowym AWS:
 
 - **Kontrola kosztów (AWS Budgets / FinOps):** Utworzono alert budżetowy z progami ostrzegawczymi (50%, 80%, 100%) monitorujący prognozowane i rzeczywiste zużycie zasobów na koncie AWS w celu zapobiegania niekontrolowanym kosztom infrastruktury.
 - **Health Check API (`/health`):** W warstwie backendu (`backend/server.js`) udostępniono dedykowany endpoint diagnostyczny `GET /health`, który zwraca kod HTTP `200 OK` oraz status działania usługi (`"status": "UP"`, czas pracy `uptime` oraz status połączenia z bazą danych).
