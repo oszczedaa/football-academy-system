@@ -7,7 +7,7 @@
 ## Opis projektu
 Aplikacja webowa do zarządzania kadrą zawodników w szkółce piłkarskiej, stworzona na potrzeby projektu z architektury rozwiązań chmurowych. System umożliwia przeglądanie listy zawodników, dodawanie nowych graczy oraz aktualizację i usuwanie ich danych w oparciu o odizolowaną architekturę trójwarstwową (3-tier) w chmurze AWS.
 
-- **Środowisko produkcyjne (Live URL):** `https://TWOJ-ADRES.cloudfront.net`
+- **Środowisko produkcyjne (Live URL):** `https://trzebauzupelnicadres.cloudfront.net`
 
 ## Skład zespołu
 - **Project Manager (PM):** Paweł Oszczęda
@@ -60,7 +60,7 @@ Wszystkie żądania `POST` oraz `PUT` wymagają nagłówka `Content-Type: applic
 
 1. **Klonowanie repozytorium:**
    ```bash
-   git clone [https://github.com/oszczedaa/football-academy-system.git](https://github.com/oszczedaa/football-academy-system.git)
+   git clone https://github.com/oszczedaa/football-academy-system.git
    cd football-academy-system
    ```
 
