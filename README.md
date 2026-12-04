@@ -5,9 +5,9 @@
 ![Release](https://img.shields.io/badge/Version-v1.0.0--rc1-brightgreen)
 
 ## Opis projektu
-System do kompleksowego zarządzania szkółką piłkarską, stworzony na potrzeby projektu z architektury rozwiązań chmurowych. Aplikacja umożliwia zarządzanie kadrą zawodników i trenerów, tworzenie harmonogramu zajęć treningowych oraz zapisywanie się na wybrane treningi w oparciu o odizolowaną architekturę trójwarstwową (3-tier).
+Aplikacja webowa do zarządzania kadrą zawodników w szkółce piłkarskiej, stworzona na potrzeby projektu z architektury rozwiązań chmurowych. System umożliwia przeglądanie listy zawodników, dodawanie nowych graczy oraz aktualizację i usuwanie ich danych w oparciu o odizolowaną architekturę trójwarstwową (3-tier) w chmurze AWS.
 
-- **Środowisko produkcyjne (Live URL):** `https://uzupełnić.cloudfront.net`
+- **Środowisko produkcyjne (Live URL):** `https://TWOJ-ADRES.cloudfront.net`
 
 ## Skład zespołu
 - **Project Manager (PM):** Paweł Oszczęda
@@ -18,15 +18,15 @@ System do kompleksowego zarządzania szkółką piłkarską, stworzony na potrze
 ## Stos technologiczny
 - **Frontend (Warstwa Prezentacji):** React, Vite, JavaScript (ES6+), HTML5 / CSS3
 - **Backend (Warstwa Logiki):** Node.js, Express.js (REST API)
-- **Baza danych (Warstwa Danych):** Relacyjna baza danych SQL (Private Subnet)
+- **Baza danych (Warstwa Danych):** PostgreSQL (Private Subnet)
 - **Chmura i Infrastruktura (AWS):** Amazon S3, Amazon CloudFront (HTTPS/SSL), Amazon EC2, VPC (`lab-vpc`), Security Groups, Amazon CloudWatch, AWS Budgets
 - **CI/CD i Testy Automatyczne:** GitHub Actions, Jest, Supertest, Playwright
 
 ## Architektura systemu (3-Tier)
 Projekt wykorzystuje odizolowaną architekturę chmurową podzieloną na trzy warstwy:
-1. **Warstwa prezentacji (Web/Frontend):** Odpowiada za interfejs użytkownika (panele dla trenerów oraz zawodników) hostowany na AWS S3 i udostępniany przez CloudFront z wymuszonym szyfrowaniem HTTPS.
+1. **Warstwa prezentacji (Web/Frontend):** Odpowiada za interfejs użytkownika hostowany na AWS S3 i udostępniany przez CloudFront z wymuszonym szyfrowaniem HTTPS.
 2. **Warstwa logiki (App/Backend API):** Prywatne API Node.js uruchomione na instancji EC2 w podsieci prywatnej, obsługujące logikę biznesową systemu.
-3. **Warstwa danych (Database):** Bezpieczna baza danych SQL w podsieci prywatnej AWS, całkowicie odizolowana od bezpośredniego ruchu z internetu.
+3. **Warstwa danych (Database):** Bezpieczna baza danych PostgreSQL w podsieci prywatnej AWS, całkowicie odizolowana od bezpośredniego ruchu z internetu.
 
 ## Schemat Architektury
 Poniższy diagram przedstawia docelową architekturę 3-tier wraz z grupami bezpieczeństwa wdrożoną w chmurze AWS:
@@ -36,7 +36,7 @@ graph TD
     Client[Przeglądarka / Klient] -->|HTTPS / 443| Web[Frontend - AWS S3 + CloudFront]
     subgraph AWS Cloud - lab-vpc
         Web -->|REST API / 3000| App[Backend API - EC2 Private Subnet]
-        App -->|SQL / 3306| DB[(Baza Danych SQL - Private Subnet)]
+        App -->|PostgreSQL / 5432| DB[(Baza Danych PostgreSQL - Private Subnet)]
         App -->|Logs & Metrics| CW[Amazon CloudWatch]
     end
     subgraph Security Groups
@@ -58,23 +58,24 @@ Wszystkie żądania `POST` oraz `PUT` wymagają nagłówka `Content-Type: applic
 
 ## Instrukcja uruchomienia lokalnego (Quick Start)
 
-1. **Klonowanie repozytorium i konfiguracja zmiennych środowiskowych:**
+1. **Klonowanie repozytorium:**
    ```bash
    git clone [https://github.com/oszczedaa/football-academy-system.git](https://github.com/oszczedaa/football-academy-system.git)
    cd football-academy-system
-   cp .env.example .env
    ```
 
-2. **Uruchomienie Backendu:**
+2. **Konfiguracja i uruchomienie Backendu:**
    ```bash
    cd backend
+   cp .env.example .env
    npm install
    npm start
    ```
 
-3. **Uruchomienie Frontendu:**
+3. **Konfiguracja i uruchomienie Frontendu:**
    ```bash
    cd frontend
+   cp .env.example .env
    npm install
    npm run dev
    ```
@@ -85,7 +86,7 @@ Wszystkie żądania `POST` oraz `PUT` wymagają nagłówka `Content-Type: applic
 | :--- | :--- | :--- | :--- | :--- |
 | **Web (Public)** | AWS CloudFront + S3 | TCP 80 / 443 | `0.0.0.0/0` (Internet) | Publiczny dostęp szyfrowany SSL/TLS z wymuszonym przekierowaniem `HTTP -> HTTPS` |
 | **App (Private)** | `app-sg` (`sg-011670bca1032a92b`) | TCP 3000 | `10.0.1.0/24` (Public Subnet) | Ruch API wyłącznie z warstwy Web; porty zarządcze (SSH 22 / RDP 3389) zablokowane |
-| **Data (Private)** | `db-sg` | TCP 3306 | `app-sg` (`sg-011670bca1032a92b`) | Całkowita izolacja bazy danych od internetu (`0.0.0.0/0` zablokowane) |
+| **Data (Private)** | `db-sg` | TCP 5432 | `app-sg` (`sg-011670bca1032a92b`) | Całkowita izolacja bazy danych od internetu (`0.0.0.0/0` zablokowane) |
 
 ## Monitoring, Obserwowalność i FinOps (Blok 10)
 
