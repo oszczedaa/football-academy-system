@@ -57,11 +57,7 @@ export default function App() {
 
   return (
     <div style={{ padding: '20px' }}>
-<<<<<<< HEAD
-      <h1>Szkółka Piłkarska - Kadra (Cloud v1.0.1)</h1>
-=======
       <h1>Szkółka Piłkarska - Kadra (Cloud v1.0.2-LIVE)</h1>
->>>>>>> b03f4a3 (demo: live)
       
       {isLoading && <p>Ładowanie danych...</p>}
       {message && <p style={{ fontWeight: 'bold' }}>{message}</p>}
